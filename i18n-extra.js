@@ -97,10 +97,10 @@ const ar = {
 export const EXTRA_DICTIONARIES = { fr, it, hi, 'es-MX': esMX, 'zh-CN': zhCN, ar };
 
 export const EXTRA_META = {
-  fr: { title: 'Recipe Story — De bons plats à partager.', description: 'Découvrez, enregistrez et partagez des recettes maison en photo et en vidéo.', ogDescription: 'De vraies recettes maison avec photos, vidéos et étapes claires.' },
-  it: { title: 'Recipe Story — Buon cibo da condividere.', description: 'Scopri, salva e condividi ricette fatte in casa con foto e video.', ogDescription: 'Vere ricette di casa con foto, video e passaggi chiari.' },
-  hi: { title: 'Recipe Story — स्वादिष्ट खाना, साझा करने लायक।', description: 'फोटो और वीडियो के साथ घरेलू रेसिपी खोजें, सहेजें और साझा करें।', ogDescription: 'फोटो, वीडियो और आसान चरणों वाली असली घरेलू रेसिपी।' },
-  'es-MX': { title: 'Recipe Story — Buena comida para compartir.', description: 'Descubre, guarda y comparte recetas caseras con fotos y videos.', ogDescription: 'Recetas caseras reales con fotos, videos y pasos claros.' },
-  'zh-CN': { title: 'Recipe Story — 好味道，值得分享。', description: '发现、收藏并分享带有图片和视频的家常食谱。', ogDescription: '真实家常食谱，配有图片、视频和清晰步骤。' },
-  ar: { title: 'Recipe Story — طعام شهي يستحق المشاركة.', description: 'اكتشف وصفات منزلية بالصور والفيديو واحفظها وشاركها.', ogDescription: 'وصفات منزلية حقيقية مع صور وفيديوهات وخطوات واضحة.' }
+  fr: { title: 'Recipe Story Share', description: 'Découvrez, enregistrez et partagez des recettes maison en photo et en vidéo.', ogDescription: 'De vraies recettes maison avec photos, vidéos et étapes claires.' },
+  it: { title: 'Recipe Story Share', description: 'Scopri, salva e condividi ricette fatte in casa con foto e video.', ogDescription: 'Vere ricette di casa con foto, video e passaggi chiari.' },
+  hi: { title: 'Recipe Story Share', description: 'फोटो और वीडियो के साथ घरेलू रेसिपी खोजें, सहेजें और साझा करें।', ogDescription: 'फोटो, वीडियो और आसान चरणों वाली असली घरेलू रेसिपी।' },
+  'es-MX': { title: 'Recipe Story Share', description: 'Descubre, guarda y comparte recetas caseras con fotos y videos.', ogDescription: 'Recetas caseras reales con fotos, videos y pasos claros.' },
+  'zh-CN': { title: 'Recipe Story Share', description: '发现、收藏并分享带有图片和视频的家常食谱。', ogDescription: '真实家常食谱，配有图片、视频和清晰步骤。' },
+  ar: { title: 'Recipe Story Share', description: 'اكتشف وصفات منزلية بالصور والفيديو واحفظها وشاركها.', ogDescription: 'وصفات منزلية حقيقية مع صور وفيديوهات وخطوات واضحة.' }
 };
