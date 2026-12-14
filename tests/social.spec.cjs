@@ -59,7 +59,7 @@ let browser;
     return {photo:photo.id,video:video.id,text:text.id};
   },origin);
   await a.reload({waitUntil:'networkidle'});
-  await a.waitForFunction(()=>document.querySelectorAll('.recipe-card').length===3);
+  await a.waitForFunction(()=>document.querySelectorAll('.recipe-card:not(.is-youtube)').length===3);
   assert.equal(await a.locator('#profileLabel').innerText(),'Test cook');
   const {page:b}=await visitor(390,844);
   await a.locator('[data-comments-id]').first().click();

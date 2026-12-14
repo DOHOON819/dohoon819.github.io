@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+(async () => {
+  const source = fs.readFileSync(path.join(__dirname, '../recipe-text.js'), 'utf8');
+  const { parseRecipeText, recipeTextError } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  assert.deepEqual(parseRecipeText('', ''), { ingredients: [], steps: [] });
+  const pasted = parseRecipeText('• 달걀 2개\r\n\n- 우유 1/2컵\n버터, 실온 40g', '1. 섞어 주세요.\n2) 팬에 구워 주세요.');
+  assert.deepEqual(pasted.ingredients, [{item:'달걀 2개',quantity:''},{item:'우유 1/2컵',quantity:''},{item:'버터, 실온 40g',quantity:''}]);
+  assert.deepEqual(pasted.steps, ['섞어 주세요.','팬에 구워 주세요.']);
+  assert.equal(recipeTextError(pasted), '');
+  assert.equal(recipeTextError(parseRecipeText('x'.repeat(121), '')), 'ingredients');
+  assert.equal(recipeTextError(parseRecipeText(Array(41).fill('rice').join('\n'), '')), 'ingredients');
+  assert.equal(recipeTextError(parseRecipeText('', 'a')), 'steps');
+  assert.equal(recipeTextError(parseRecipeText('', 'a'.repeat(501))), 'steps');
+  assert.equal(recipeTextError(parseRecipeText('', Array(41).fill('Cook it.').join('\n'))), 'steps');
+  assert.equal(recipeTextError(parseRecipeText(Array(40).fill('x'.repeat(120)).join('\n'), Array(40).fill('x'.repeat(500)).join('\n'))), '');
+  assert.equal(parseRecipeText('1/2 cup milk', '').ingredients[0].item, '1/2 cup milk');
+  assert.equal(parseRecipeText('<img src=x onerror=alert(1)>', '').ingredients[0].item, '<img src=x onerror=alert(1)>','parser preserves text; renderer must escape it');
+  console.log('PASS: multiline text, CRLF, numbering, quantities, optional fields and storage limits.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

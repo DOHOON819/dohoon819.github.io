@@ -4,6 +4,7 @@ import { FEEDBACK_DICTIONARIES, FEEDBACK_ALIASES } from './i18n-feedback.js?v=20
 import { RECENT_DICTIONARIES } from './i18n-recent.js?v=20261115-recent-v1';
 import { PRIVACY_DICTIONARIES } from './i18n-privacy.js?v=20261115-privacy-v1';
 import { QUICK_DICTIONARIES } from './i18n-quick.js?v=20261115-quick-post-v1';
+import { REFRESH_DICTIONARIES } from './i18n-refresh.js?v=20261214-refresh';
 
 const STORAGE_KEY = 'recipe-story:language:v1';
 const SUPPORTED = ['en', 'en-AU', 'ko', 'ja', 'fr', 'it', 'hi', 'es-MX', 'zh-CN', 'ar'];
@@ -131,6 +132,7 @@ for (const [locale, values] of Object.entries(FEEDBACK_DICTIONARIES)) Object.ass
 for (const [locale, values] of Object.entries(SOCIAL_DICTIONARIES)) dictionaries[locale] = { ...dictionaries[locale], ...values };
 for (const [locale, values] of Object.entries(RECENT_DICTIONARIES)) Object.assign(dictionaries[locale], values);
 for (const [locale, values] of Object.entries(PRIVACY_DICTIONARIES)) Object.assign(dictionaries[locale], values);
+for (const [locale, values] of Object.entries(REFRESH_DICTIONARIES)) Object.assign(dictionaries[locale], values);
 for (const locale of Object.keys(FEEDBACK_DICTIONARIES)) for (const [key, alias] of Object.entries(FEEDBACK_ALIASES)) dictionaries[locale][key] = dictionaries[locale][alias];
 const meta = {
   en: { title: 'Recipe Story Share', description: 'Recipe Story is a free photo and video recipe-sharing app. Discover Korean, Japanese, Chinese, Mexican, American, French, Italian and easy home-cooking recipes.', ogDescription: 'Discover, save and share real home-cooking recipes with photos, videos and clear steps.' },
