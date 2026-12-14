@@ -16,8 +16,6 @@ A multilingual recipe-sharing app with a sage-and-beige palette. The community f
 - Choose a regular recipe post or a Shorts post in the quick composer. Regular posts can use text, a photo or a video; Shorts posts require a playable video.
 - A description is the only required recipe field. Titles are generated automatically, while ingredients, steps, creator name and other details remain optional.
 - Ingredients and method now have separate multiline fields. Paste one ingredient or step per line; the parser preserves quantities and validates the existing 40-item storage limits. There are no per-ingredient add/remove controls.
-- Four attributed YouTube recommendations are maintained in `youtube-recipes.js`. They support video filtering, bookmarks, recent history and share links, but are not presented as community uploads. The official privacy-enhanced player loads only on a play click. Ingredients, timings and instructions are not invented; the original video is linked for those details. Recommendations are excluded from native-video Shorts.
-- Copyright safeguards: original video titles and creator names are visible; previews come directly from YouTube without cropping or colour filters; no media or full recipe text is copied into the repository. The player retains its normal controls, links and advertising. A rights/removal contact is available on each recommendation. Review source availability and permissions if a creator raises an issue; public availability or attribution alone is not a blanket reuse licence. Reference: https://support.google.com/youtube/answer/171780 and https://developers.google.com/youtube/terms/developer-policies-guide.
 - `refresh.css` contains the cream/pistachio, food-first layout refresh. `tests/recipe-book.spec.cjs` uses a mock backend; `tests/social.spec.cjs` uses a localhost relay. Do not run tests named `community-publish` or `community-social-live` against production while checking UI changes.
 - Upload JPG/PNG/WebP photos up to 10 MB, or MP4/WebM/MOV videos up to 100 MB. Playback depends on the browser's codec support.
 - Choose full-bleed or uncropped photo framing.
@@ -86,3 +84,5 @@ History supports individual removal, confirmed clearing, reload persistence and 
 ## Artwork
 
 The hero, link-preview image, favicon and interface icons are original code-native Recipe Story artwork. See [asset notes](assets/README.md).
+
+The four editorial YouTube recommendations were removed at the owner's request. No community posts were deleted. The design refresh and separate bulk ingredients/method fields remain.

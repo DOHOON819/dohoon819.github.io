@@ -97,37 +97,18 @@ function mockBackend() {
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('lang'),'ja');
   await page.locator('#languageSelect').selectOption('en');
-  assert.equal(await page.locator('.recipe-card').count(),7);
-  assert.equal(await page.locator('.recipe-card.is-youtube').count(),4);
-  await page.locator('[data-media-filter="youtube"]').click();
-  assert.equal(await page.locator('.recipe-card').count(),4);
-  await page.locator('[data-recipe-id="youtube-nmLO04GfA0k"]').first().click();
-  assert.equal(await page.locator('.youtube-player iframe').count(),0,'player only loads on an explicit click');
-  assert.match(await page.locator('.original-source').innerText(),/PAIK JONG WON/);
-  assert.equal(await page.locator('#recipeDetail a.primary-button').getAttribute('href'),'https://www.youtube.com/watch?v=nmLO04GfA0k');
-  assert.equal(await page.locator('.original-video-title').innerText(),'한국에서 제일 많이 본 달걀볶음밥 레시피');
-  assert.match(await page.locator('.rights-report').getAttribute('href'),/^mailto:dohoon754@gmail.com/);
-  assert.equal(await page.locator('#cookModeButton').count(),0,'curated links do not invent preparation steps');
-  await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({contentType:'text/html',body:'<p>Official-player test stub</p>'}));
-  await page.locator('.youtube-load').click();
-  assert.match(await page.locator('.youtube-player iframe').getAttribute('src'),/youtube-nocookie\.com\/embed\/nmLO04GfA0k/);
-  const playerRect = await page.locator('.youtube-player').boundingBox();
-  const closeRect = await page.locator('.detail-close').boundingBox();
-  assert.ok(closeRect.y+closeRect.height<=playerRect.y,'site close control must not obscure the official player');
-  assert.ok(playerRect.width>=200 && playerRect.height>=200,'minimum player dimensions');
-  await page.locator('[data-save-id="youtube-nmLO04GfA0k"]').last().click();
-  await page.locator('#shareRecipeButton').click();
-  assert.match(await page.locator('#shareLink').inputValue(),/recipe=youtube-nmLO04GfA0k/);
-  await page.locator('[data-close-dialog="shareDialog"]').click();
-  await page.locator('[data-close-dialog="detailDialog"]').click();
-  await page.waitForFunction(()=>!document.querySelector('.youtube-player iframe'));
-  assert.equal(await page.locator('.youtube-player iframe').count(),0,'closing stops the player');
+  assert.equal(await page.locator('.recipe-card').count(),3);
+  assert.equal(await page.locator('.recipe-card.is-youtube,[data-media-filter="youtube"],.hero-feature,.youtube-player').count(),0);
+  await page.evaluate(()=>{
+    localStorage.setItem('recipe-book:saved:v1',JSON.stringify(['photo-one','youtube-nmLO04GfA0k','youtube-G8qyuL_boO8']));
+    localStorage.setItem('recipe-book:recent:v1',JSON.stringify([{id:'photo-one',viewedAt:Date.now()},{id:'youtube-LMf8LXC-bzo',viewedAt:Date.now()}]));
+  });
   await page.reload({waitUntil:'networkidle'});
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('recipe-book:saved:v1'))),['photo-one'],'remove only withdrawn recommendations from bookmarks');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('recipe-book:recent:v1')).map(x=>x.id)),['photo-one'],'preserve actual user-post viewing history');
   await page.locator('[data-media-filter="saved"]').click();
-  assert.equal(await page.locator('.recipe-card').count(),1,'curated bookmarks survive reload');
-  await page.locator('[data-save-id="youtube-nmLO04GfA0k"]').click();
+  await page.locator('[data-save-id="photo-one"]').click();
   await page.locator('[data-media-filter="recent"]').click();
-  assert.equal(await page.locator('.recipe-card.is-youtube').count(),1,'curated viewing history survives reload');
   page.once('dialog',dialog=>dialog.accept());await page.locator('#clearHistory').click();
   await page.locator('[data-media-filter="all"]').click();
   assert.equal(await page.locator('#recipeCategory option').count(),18);
@@ -185,7 +166,7 @@ function mockBackend() {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.screenshot({path:path.join(out,'desktop.png'),fullPage:true});
   await page.locator('[data-media-filter="video"]').click();
-  assert.equal(await page.locator('.recipe-card').count(),5);
+  assert.equal(await page.locator('.recipe-card').count(),1);
   assert.match(await page.locator('.recipe-card').filter({has:page.locator('[data-recipe-id="video-one"]')}).innerText(),/Korean/);
   await page.locator('[data-media-filter="image"]').click();
   assert.equal(await page.locator('.recipe-card').count(),2);
@@ -204,7 +185,7 @@ function mockBackend() {
   await page.locator('#searchInput').fill('missing ingredient');
   assert.equal(await page.locator('.recipe-card').count(),0);
   await page.locator('#emptyClearButton').click();
-  assert.equal(await page.locator('.recipe-card').count(),7);
+  assert.equal(await page.locator('.recipe-card').count(),3);
   await page.locator('#sortFilter').selectOption('quickest');
   assert.match(await page.locator('.recipe-card').first().innerText(),/Korean/);
   await page.locator('[data-recipe-id="photo-one"]').first().click();
@@ -241,7 +222,7 @@ function mockBackend() {
   await page.locator('[data-media-mode="none"]').click();
   await page.locator('#publishButton').click();
   await page.locator('#composerDialog').waitFor({state:'hidden'});
-  assert.equal(await page.locator('.recipe-card').count(),8);
+  assert.equal(await page.locator('.recipe-card').count(),4);
   const inserted=await page.evaluate(()=>window.__recipeTest.recipes.find(x=>x.title==='Fast tomato toast with olive oil and a little salt.'));
   assert.equal(inserted.visibility,'published');assert.equal(inserted.image_url,null);assert.equal(inserted.video_url,null);
   assert.equal(await page.evaluate(()=>window.__recipeTest.recipe_ingredients.filter(x=>x.recipe_id===window.__recipeTest.recipes.at(-1).id).length),0);
@@ -250,7 +231,7 @@ function mockBackend() {
   assert.equal(await page.locator('[data-delete-recipe-id]').count(),1,'only the current browser owner sees a card delete button');
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('[data-delete-recipe-id]').click();
-  await page.waitForFunction(()=>document.querySelectorAll('.recipe-card').length===7);
+  await page.waitForFunction(()=>document.querySelectorAll('.recipe-card').length===3);
   assert.equal(await page.evaluate(()=>window.__recipeTest.recipes.some(x=>x.title==='Fast tomato toast with olive oil and a little salt.')),false,'card delete removes the owned recipe');
   // Bulk entry publishes the same structured data as before, without row controls.
   await page.locator('#openComposer').click();
@@ -278,7 +259,7 @@ function mockBackend() {
   assert.equal(await page.locator('.cooking-steps li').count(),2);
   await page.locator('[data-close-dialog="detailDialog"]').click();
   page.once('dialog',dialog=>dialog.accept());await page.locator('#recipeGrid [data-delete-recipe-id="'+bulk.id+'"]').click();
-  await page.waitForFunction(()=>document.querySelectorAll('.recipe-card').length===7);
+  await page.waitForFunction(()=>document.querySelectorAll('.recipe-card').length===3);
   // Backend failure must not leave an incomplete public recipe.
   await page.locator('#openComposer').click();
   await page.locator('.optional-recipe-details summary').click();
@@ -315,14 +296,14 @@ function mockBackend() {
   await page.route('**/supabase-js@2/+esm',route=>route.fulfill({contentType:'text/javascript',body:'window.__recipeTest.failFeed=true; export function createClient(){return window.__mockClient;}'}));
   await page.reload({waitUntil:'networkidle'});
   assert.match(await page.locator('#feedStatus').innerText(),/temporarily unavailable/);
-  assert.equal(await page.locator('.recipe-card.is-youtube').count(),4,'curated videos stay visible during community failure');
+  assert.equal(await page.locator('.recipe-card').count(),0,'no recommendations reappear during community failure');
   await page.locator('.mobile-create').click();
   assert.equal(await page.locator('#composerDialog').isVisible(),true,'draft editor works while feed is offline');
   await page.locator('[data-close-dialog="composerDialog"]').click();
   await page.evaluate(()=>{window.__recipeTest.failFeed=false;window.__recipeTest.recipes=[];});
   await page.locator('#refreshFeed').click();
-  assert.equal(await page.locator('.recipe-card').count(),4);
-  assert.equal(await page.locator('#emptyState').isVisible(),false);
+  assert.equal(await page.locator('.recipe-card').count(),0);
+  assert.equal(await page.locator('#emptyState').isVisible(),true);
   assert.equal(await page.locator('#retryButton').isVisible(),false);
   await page.setViewportSize({width:1440,height:1050});
   await page.screenshot({path:path.join(out,'desktop-empty.png'),fullPage:true});
@@ -332,8 +313,7 @@ function mockBackend() {
       await page.setViewportSize({width,height:900});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,language+' responsive overflow at '+width);
     }
-    await page.locator('[data-media-filter="youtube"]').click();
-    assert.equal(await page.locator('.recipe-card.is-youtube').count(),4);
+    assert.equal(await page.locator('[data-media-filter="youtube"],.recipe-card.is-youtube').count(),0);
     await page.locator('#openComposer').click();
     if (!language.startsWith('en')) {
       assert.notEqual(await page.locator('label[for="stepsText"]').innerText(),'Method optional');
@@ -353,14 +333,11 @@ function mockBackend() {
   await page.locator('[data-close-dialog="composerDialog"]').click();
   await page.setViewportSize({width:1440,height:1050});
   await page.screenshot({path:path.join(out,'desktop-korean.png'),fullPage:true});
-  // A shared curated link works without a matching remote event.
+  // Old recommendation links must not revive removed content.
   await page.goto(origin+'/?recipe=youtube-LMf8LXC-bzo#feed',{waitUntil:'networkidle'});
-  await page.locator('#detailDialog[open]').waitFor();
-  assert.match(await page.locator('#detailTitle').innerText(),/바나나/);
-  assert.match(await page.locator('.original-source').innerText(),/Cooking tree/);
-  assert.equal(await page.locator('.youtube-load img').evaluate(img=>getComputedStyle(img).objectFit),'contain','original thumbnail must not be cropped');
-  assert.equal(await page.locator('.youtube-load img').evaluate(img=>getComputedStyle(img).filter),'none','original thumbnail colours stay unchanged');
+  assert.equal(await page.locator('#detailDialog[open]').count(),0);
+  assert.equal(await page.locator('iframe[src*="youtube"],img[src*="ytimg"]').count(),0);
   assert.deepEqual(errors,[],'browser errors');
-  console.log('PASS: bulk ingredients/method, description-only publishing, validation/XSS/rollback, owned deletion, 4 attributed video picks, click-to-load and close-stop player, saved/history/share, video-only Shorts, filtering, 10 locales and 5 responsive widths. Screenshots: '+out);
+  console.log('PASS: bulk ingredients/method, description-only publishing, validation/XSS/rollback, owned deletion, removed recommendations and isolated bookmark/history cleanup, saved/history/share, video-only Shorts, filtering, 10 locales and 5 responsive widths. Screenshots: '+out);
   await browser.close();server.close();
 })().catch(error=>{console.error(error);server.close();process.exit(1);});

@@ -57,3 +57,6 @@ body{background:var(--paper)}
 html[lang=ko] .hero-copy h1,html[lang=ko] .section-heading h2{word-break:keep-all;overflow-wrap:normal}
 @media(max-width:760px){.hero-feature{padding:13px;min-height:0}.hero-feature-caption{padding-top:10px}.hero-feature-caption strong{font-size:14px}.hero-feature-caption .feature-play{display:none}.hero-feature-tag{font-size:8px;padding:4px 7px}.hero-copy h1{font-size:30px}.hero-copy>p:not(.eyebrow){font-size:11px}.source-video-title{font-size:11px}.upload-rights-note{font-size:11px}}
 @media(max-width:480px){.hero-copy{padding:20px 16px}.hero-copy h1{font-size:27px;letter-spacing:-1.1px}.hero-copy>p:not(.eyebrow){font-size:10px}.hero-feature{padding:10px}.hero-feature-caption strong{font-size:13px}.hero-feature-caption small{font-size:9px}.hero-feature>img{min-height:0}.section-heading h2{font-size:23px}}
+
+/* The withdrawn video feature is gone; keep the same cream-and-sage design. */
+.editorial-hero{grid-template-columns:1fr}
