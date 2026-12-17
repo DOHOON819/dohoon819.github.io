@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.dohoon819.naturejournal",
+      "sha256_cert_fingerprints": [
+        "A8:F5:76:87:DD:FD:0D:99:98:AF:A6:70:9D:1D:3F:01:26:2A:8B:3A:FE:C1:11:45:BF:49:F0:F1:D0:AC:68:BD",
+        "BD:AD:40:40:12:A1:15:47:30:50:6C:F0:26:B9:6A:02:00:8A:6F:C1:0A:41:16:E1:EF:5D:71:A9:B3:C2:4F:51"
+      ]
+    }
+  }
+]
